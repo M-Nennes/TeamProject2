@@ -101,7 +101,7 @@ def main():
             name = input("Name: ")
             age = int(input("Age: "))
             grade_avg = float(input("Grade average: "))
-            add_student(Student.Student( name, student_id,age, grade_avg))
+            add_student(Student.Student(name,student_id,age, grade_avg))
         elif choice == "2":
             remove_student(input("Student ID: "))
         elif choice == "3":
