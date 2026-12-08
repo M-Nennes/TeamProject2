@@ -21,8 +21,9 @@ def display_students():         # Σιμόν
     pass
 
 # Αυξάνει την ηλικία όλων των μαθητών κατά 1 χρόνο
-def increase_age():         # Θοδωρής
-    pass
+def increase_age():  
+    for student in student_list:
+        student.age +=1 # Θοδωρής, OK
 
 # Επιστρέφει True αν ο μαθητής με το συγκεκριμένο ID έχει περάσει (gradeAvg >= 5), αλλιώς επιστρέφει False
 def pass_student(id):       # Γιώργος
@@ -42,4 +43,12 @@ def get_min_grade():        # Σιμόν
 
 # Επιστρέφει τον Μέσο Όρο Βαθμολογίας όλων των μαθητών
 def get_class_average():        # Θοδωρής
-    pass
+    sum_of_people = 0
+    class_average = 0
+    for student in student_list:
+        sum_of_people += student.gradeAvg
+
+    class_average = sum_of_people / len(student_list)
+    return class_average
+
+    
