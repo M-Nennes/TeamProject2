@@ -18,7 +18,8 @@ def calculate_average_age():    # Βασίλης
 
 # Εμφανίζει τις πληροφορίες όλων των μαθητών
 def display_students():         # Σιμόν
-    pass
+    for student in student_list:
+        student.show_info()
 
 # Αυξάνει την ηλικία όλων των μαθητών κατά 1 χρόνο
 def increase_age():         # Θοδωρής
@@ -38,7 +39,16 @@ def show_exceptional_students():    # Βασίλης
 
 # Επιστρέφει τον χαμηλότερο βαθμό
 def get_min_grade():        # Σιμόν
-    pass
+    if not student_list:
+        return None
+
+    min_grade = student_list[0].gradeAvg
+
+    for student in student_list:
+        if student.gradeAvg < min_grade:
+            min_grade = student.gradeAvg
+
+    return min_grade             
 
 # Επιστρέφει τον Μέσο Όρο Βαθμολογίας όλων των μαθητών
 def get_class_average():        # Θοδωρής
