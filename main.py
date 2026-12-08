@@ -14,7 +14,8 @@ def remove_student(id):     # Πέτρος
 
 # Υπολογίζει και επιστρέφει τον μέσο όρο ηλικίας όλων των μαθητών
 def calculate_average_age():    # Βασίλης
-    pass
+    total_age = sum(student.age for student in student_list)
+    return total_age / len(student_list) if student_list else 0
 
 # Εμφανίζει τις πληροφορίες όλων των μαθητών
 def display_students():         # Σιμόν
@@ -34,7 +35,9 @@ def fail_student(id):       # Πέτρος
 
 # Εμφανίζει τις πληροφορίες όλων των μαθητών που έχουν μέσο όρο βαθμολογίας μεγαλύτερο από 8
 def show_exceptional_students():    # Βασίλης
-    pass
+    for students in student_list:
+        if students.gradeAvg > 8:
+            students.show_info()
 
 # Επιστρέφει τον χαμηλότερο βαθμό
 def get_min_grade():        # Σιμόν
