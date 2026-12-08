@@ -6,7 +6,10 @@ student_list = []
 # Συνάρτηση για την προσθήκη ενός μαθητή στη λίστα
 # Το stud θα είναι ένα αντικείμενο της κλάσης Student
 def add_student(stud):      # Γιώργος
-    pass
+    for student in student_list:
+        if student.id == stud.id:
+            return
+    student_list.append(stud)
 
 # Συνάρτηση για την αφαίρεση ενός μαθητή από τη λίστα με βάση το ID
 def remove_student(id):     # Πέτρος
@@ -22,7 +25,8 @@ def calculate_average_age():    # Βασίλης
 
 # Εμφανίζει τις πληροφορίες όλων των μαθητών
 def display_students():         # Σιμόν
-    pass
+    for student in student_list:
+        student.show_info()
 
 # Αυξάνει την ηλικία όλων των μαθητών κατά 1 χρόνο
 def increase_age():         # Θοδωρής
@@ -30,7 +34,10 @@ def increase_age():         # Θοδωρής
 
 # Επιστρέφει True αν ο μαθητής με το συγκεκριμένο ID έχει περάσει (gradeAvg >= 5), αλλιώς επιστρέφει False
 def pass_student(id):       # Γιώργος
-    pass
+    for student in student_list:
+        if student.id == id:
+            return student.gradeAvg >= 5
+    return False
 
 # Επιστρέφει True αν ο μαθητής με το συγκεκριμένο ID έχει αποτύχει (gradeAvg < 5), αλλιώς επιστρέφει False
 def fail_student(id):       # Πέτρος
@@ -48,7 +55,16 @@ def show_exceptional_students():    # Βασίλης
 
 # Επιστρέφει τον χαμηλότερο βαθμό
 def get_min_grade():        # Σιμόν
-    pass
+    if not student_list:
+        return None
+
+    min_grade = student_list[0].gradeAvg
+
+    for student in student_list:
+        if student.gradeAvg < min_grade:
+            min_grade = student.gradeAvg
+
+    return min_grade             
 
 # Επιστρέφει τον Μέσο Όρο Βαθμολογίας όλων των μαθητών
 def get_class_average():        # Θοδωρής
