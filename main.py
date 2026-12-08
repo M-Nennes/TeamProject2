@@ -21,7 +21,7 @@ def remove_student(id):     # Πέτρος
 # Υπολογίζει και επιστρέφει τον μέσο όρο ηλικίας όλων των μαθητών
 def calculate_average_age():    # Βασίλης
     total_age = sum(student.age for student in student_list)
-    return total_age / len(student_list) 
+    return total_age / len(student_list) if student_list else 0
 
 # Εμφανίζει τις πληροφορίες όλων των μαθητών
 def display_students():         # Σιμόν
