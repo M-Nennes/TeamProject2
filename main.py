@@ -6,6 +6,9 @@ student_list = []
 # Συνάρτηση για την προσθήκη ενός μαθητή στη λίστα
 # Το stud θα είναι ένα αντικείμενο της κλάσης Student
 def add_student(stud):      # Γιώργος
+    for student in student_list:
+        if student.id == stud.id:
+            return
     student_list.append(stud)
 
 # Συνάρτηση για την αφαίρεση ενός μαθητή από τη λίστα με βάση το ID
@@ -45,7 +48,4 @@ def get_min_grade():        # Σιμόν
 
 # Επιστρέφει τον Μέσο Όρο Βαθμολογίας όλων των μαθητών
 def get_class_average():        # Θοδωρής
-    for student in student_list:
-        if student.id == id:
-            student_list.remove(student)
-            return
+    pass
