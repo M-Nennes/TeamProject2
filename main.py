@@ -75,7 +75,7 @@ def get_class_average():        # Θοδωρής
     for student in student_list:
         sum_of_grades += student.gradeAvg
 
-    average = sum_of_grades / sum_of_people
+    average = sum_of_grades / sum_of_people if sum_of_people > 0 else 0
     return average
 
 # Κυρίως πρόγραμμα που τρέχει το μενού και καλεί τις αντίστοιχες συναρτήσεις
