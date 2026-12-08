@@ -43,3 +43,55 @@ def get_min_grade():        # Σιμόν
 # Επιστρέφει τον Μέσο Όρο Βαθμολογίας όλων των μαθητών
 def get_class_average():        # Θοδωρής
     pass
+
+# Κυρίως πρόγραμμα που τρέχει το μενού και καλεί τις αντίστοιχες συναρτήσεις
+def main():
+    while True:
+        print("\n--- Student Management ---")
+        print("1. Add student")
+        print("2. Remove student")
+        print("3. Calculate average age")
+        print("4. Display students")
+        print("5. Increase all students' ages")
+        print("6. Check whether a student passed")
+        print("7. Check whether a student failed")
+        print("8. Show exceptional students")
+        print("9. Get minimum grade")
+        print("10. Get class average")
+        print("0. Exit")
+
+        choice = input("Choose an option: ").strip()
+
+        if choice == "1":
+            student_id = input("Student ID: ")
+            name = input("Name: ")
+            age = int(input("Age: "))
+            grade_avg = float(input("Grade average: "))
+            add_student(Student.Student(student_id, name, age, grade_avg))
+        elif choice == "2":
+            remove_student(input("Student ID: "))
+        elif choice == "3":
+            print(calculate_average_age())
+        elif choice == "4":
+            display_students()
+        elif choice == "5":
+            increase_age()
+        elif choice == "6":
+            print(pass_student(input("Student ID: ")))
+        elif choice == "7":
+            print(fail_student(input("Student ID: ")))
+        elif choice == "8":
+            show_exceptional_students()
+        elif choice == "9":
+            print(get_min_grade())
+        elif choice == "10":
+            print(get_class_average())
+        elif choice == "0":
+            break
+        else:
+            print("Invalid option. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
+    
